@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./official-theme.css";
 
 @layer utilities {
   .glass-card {
