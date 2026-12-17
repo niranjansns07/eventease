@@ -9,6 +9,7 @@ import categoryRoutes from './src/routes/categoryRoutes';
 import eventRoutes from './src/routes/eventRoutes';
 import registrationRoutes from './src/routes/registrationRoutes';
 import userRoutes from './src/routes/userRoutes';
+import { loginLogger } from "./loginLogger";
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ async function startServer() {
   await db.init();
 
   app.use(express.json({ limit: '10mb' }));
+  app.use(loginLogger);
   app.use(express.urlencoded({ extended: true }));
 
   // REST API Routes
